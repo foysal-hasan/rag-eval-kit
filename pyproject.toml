@@ -12,7 +12,7 @@ dependencies = [
     "fastapi>=0.168",
     "pgvector>=0.5",
     "prometheus-client>=0.27",
-    "psycopg[binary,pool]>=3.3",
+    "psycopg[binary,pool]>=3.3.10",
     "pydantic-settings>=2.10",
     "python-multipart>=0.0.37",
     "redis>=8.2",
@@ -35,7 +35,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.13,<0.15"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
