@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG eval kit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="eval.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>RAG eval kit</strong>
+  <nav aria-label="Main"><a href="#runs">Runs</a><a href="#score">Score answers</a><a href="#compare">Compare splitting</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="runs-view" class="page" hidden>
+  <h1>Runs</h1>
+  <p>Measure a system that answers questions from your documents, before and after each change.</p>
+  <div class="row"><a href="#score">Score what your system answered</a><a href="#compare">Compare ways to split your documents</a></div>
+  <div class="scroll"><table><thead><tr><th scope="col">Run</th><th scope="col">Result</th><th scope="col">Added</th></tr></thead><tbody id="run-list"></tbody></table></div>
+  <div class="row"><button id="older" type="button" hidden>Show older</button></div>
+</main>
+<main id="score-view" class="page" hidden>
+  <h1>Score what your system answered</h1>
+  <p>Did it find the right passages, and does each answer stick to them?</p>
+  <form id="score-form" class="stack">
+    <label>Recorded output, one JSON object on each line <input name="file" type="file" accept=".jsonl,.ndjson,.json,.txt" required></label>
+    <p class="soft">Each line needs an <code>id</code> and a <code>question</code>. Add <code>retrieved</code> and <code>relevant</code>, two lists of passage ids, to measure the search. Add <code>answer</code> and <code>contexts</code>, a list of texts, to check the answer.</p>
+    <pre>{"id": "r1", "question": "Hotel limit?", "retrieved": ["d4", "d2"], "relevant": ["d2"], "answer": "160 euros.", "contexts": ["Hotels cost up to 160 euros."]}</pre>
+    <div class="fields">
+      <label>Name <input name="name" maxlength="200" placeholder="Name of the file"></label>
+      <label>First results that count (k) <input name="k" type="number" min="1" max="1000" value="5" required></label>
+    </div>
+    <div class="row"><button class="main">Score</button><button id="score-sample" type="button">Use an example</button></div>
+  </form>
+</main>
+<main id="compare-view" class="page" hidden>
+  <h1>Compare ways to split your documents</h1>
+  <p>Each way gets the same number of words, and is measured by how much of the evidence is inside. The search matches words, so a system that searches by meaning can give another order. It needs spaces between words, so it does not work for Chinese, Japanese or Thai.</p>
+  <form id="compare-form" class="stack">
+    <label>Documents, .md or .txt <input name="docs" type="file" multiple accept=".md,.markdown,.txt" required></label>
+    <label>Questions, one JSON object on each line <input name="questions" type="file" accept=".jsonl,.ndjson,.json,.txt" required></label>
+    <p class="soft">For each question, copy the exact words that answer it from the document.</p>
+    <pre>{"id": "q1", "question": "Hotel limit?", "evidence": [{"doc": "travel.md", "quote": "up to 160 euros per night"}]}</pre>
+    <div class="fields">
+      <label>Ways to split, one per line <textarea name="strategies" rows="5" spellcheck="false" required>fixed:60
+fixed:150:30
+sentence:60
+sentence:150
+section:150</textarea></label>
+      <div>
+        <label>Name <input name="name" maxlength="200" placeholder="Name of the questions file"></label>
+        <label>Words of context <input name="budget" type="number" min="1" max="100000" value="200" required></label>
+        <label>First chunks that count (k) <input name="k" type="number" min="1" max="100" value="3" required></label>
+      </div>
+    </div>
+    <p class="soft">Sizes are in words. <code>fixed:150:30</code> cuts every 150 words and repeats 30. <code>sentence:60</code> keeps sentences whole. <code>section:150</code> follows the headings.</p>
+    <div class="row"><button class="main">Compare</button><button id="compare-sample" type="button">Use an example</button></div>
+  </form>
+</main>
+<main id="run-view" class="page wide" hidden></main>
+</body>
+</html>
