@@ -1,0 +1,10 @@
+.wide{max-width:1140px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}
+.fields>label{align-content:start}
+pre,textarea[name=strategies]{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}pre{margin:8px 0;padding:10px;background:var(--desk);white-space:pre-wrap;overflow-wrap:anywhere}
+td:first-child{min-width:120px;overflow-wrap:anywhere}
+td .bar{display:block;height:8px;min-width:2px;background:var(--act);border-radius:0 4px 4px 0}td.share{width:22%;min-width:110px}
+td.all{background:#d8ecef}td.none{background:#fbe3e4}
+td.all,td.none,td.part{text-align:right;padding:9px 10px;border:2px solid var(--page)}
+.answer{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.answer h3{margin:0}.answer p{margin:5px 0}
+.flag{color:var(--bad);font-weight:600}.good{color:var(--act);font-weight:600}.doubt{color:var(--warn);font-weight:600}
+.checks{margin:6px 0;padding-left:20px}details{margin:8px 0}summary{cursor:pointer}

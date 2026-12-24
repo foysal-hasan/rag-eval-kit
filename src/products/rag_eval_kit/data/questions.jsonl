@@ -1,0 +1,12 @@
+{"id":"q01","question":"How many days of holiday do full-time employees get?","evidence":[{"doc":"leave.md","quote":"Full-time staff receive 26 days of annual leave each calendar year"}]}
+{"id":"q02","question":"When do carried over leave days expire?","evidence":[{"doc":"leave.md","quote":"Up to five unused days carry over to the next year. Carried days expire on 31 March."}]}
+{"id":"q03","question":"When do I need a doctor's note for being ill?","evidence":[{"doc":"leave.md","quote":"A doctor's note is required from the fourth calendar day of absence."}]}
+{"id":"q04","question":"How long is parental leave and can it be split into blocks?","evidence":[{"doc":"leave.md","quote":"Every new parent may take 18 weeks of leave at full pay"},{"doc":"leave.md","quote":"The leave can be split into at most three blocks"}]}
+{"id":"q05","question":"What is the deadline to submit expense claims?","evidence":[{"doc":"expenses.md","quote":"Submit claims in the finance app within 60 days of the purchase."}]}
+{"id":"q06","question":"When can I fly premium economy?","evidence":[{"doc":"expenses.md","quote":"staff may book premium economy when a flight is scheduled to last longer than seven hours"}]}
+{"id":"q07","question":"What is the hotel limit per night in expensive cities?","evidence":[{"doc":"expenses.md","quote":"Hotel costs are covered up to 160 euros per night, or 210 euros in cities on the high-cost list."}]}
+{"id":"q08","question":"My phone was stolen, what do I do?","evidence":[{"doc":"security.md","quote":"Report a lost or stolen laptop or phone to the security desk within one hour"},{"doc":"security.md","quote":"File a police report within 24 hours when a device was stolen"}]}
+{"id":"q09","question":"Can I use SMS codes to log in?","evidence":[{"doc":"security.md","quote":"Text message codes are not accepted because they can be intercepted."}]}
+{"id":"q10","question":"Can I work from Spain for a month?","evidence":[{"doc":"remote.md","quote":"You may work from another country in the EU for up to 30 days per calendar year."}]}
+{"id":"q11","question":"Do I keep the desk and chair if I leave the company?","evidence":[{"doc":"remote.md","quote":"The items belong to you after two years. If you leave before that, you can return them or pay the remaining value."}]}
+{"id":"q12","question":"How much is paid per kilometre for my own car?","evidence":[{"doc":"expenses.md","quote":"Using your own car is paid at 0.38 euros per kilometre."}]}
